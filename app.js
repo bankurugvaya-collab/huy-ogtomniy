@@ -22,6 +22,7 @@ async function apiGet(path) {
   if (!res.ok) throw new Error(`GET ${path}: ${res.status}`);
   return res.json();
 }
+
 async function apiPost(path, data) {
   const res = await fetch(`${API}${path}`, {
     method: 'POST',
@@ -34,6 +35,7 @@ async function apiPost(path, data) {
   }
   return res.json();
 }
+
 async function apiPut(path, data) {
   const res = await fetch(`${API}${path}`, {
     method: 'PUT',
@@ -46,6 +48,7 @@ async function apiPut(path, data) {
   }
   return res.json();
 }
+
 async function apiDelete(path) {
   const res = await fetch(`${API}${path}`, {
     method: 'DELETE',
@@ -68,7 +71,6 @@ function guard() {
   }
 }
 
-/* ---------- ЛОГИН ---------- */
 function initLogin() {
   const loginInput = $('#login-login');
   const passInput = $('#login-pass');
@@ -109,6 +111,7 @@ function initLogin() {
       passInput.focus();
     }
   }
+
   loginInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') passInput.focus(); });
   passInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
 }
@@ -121,16 +124,17 @@ function logout() {
   location.href = 'login.html';
 }
 
-/* ---------- ТЕМА / ЦВЕТ (как в первом файле) ---------- */
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem('theme', theme);
 }
+
 function applyColor(color) {
   if (color) document.documentElement.setAttribute('data-color', color);
   else document.documentElement.removeAttribute('data-color');
   localStorage.setItem('color', color || '');
 }
+
 function restoreAppearance() {
   const theme = localStorage.getItem('theme') || 'light';
   document.documentElement.setAttribute('data-theme', theme);
@@ -139,7 +143,6 @@ function restoreAppearance() {
   else document.documentElement.removeAttribute('data-color');
 }
 
-/* ---------- ШАПКА ---------- */
 function renderHeader() {
   restoreAppearance();
   const header = $('#site-header');
@@ -193,7 +196,6 @@ function applyRoleVisibility() {
   });
 }
 
-/* ---------- ГЛАВНАЯ ---------- */
 async function renderHome() {
   const newsBox = $('#home-news');
   if (newsBox) {
@@ -211,6 +213,7 @@ async function renderHome() {
       newsBox.innerHTML = `<p class="muted">Ошибка загрузки новостей: ${e.message}</p>`;
     }
   }
+
   const bdBox = $('#home-birthdays');
   if (bdBox) {
     try {
@@ -234,8 +237,8 @@ async function renderHome() {
   }
 }
 
-/* ---------- КАЛЕНДАРЬ ---------- */
 let calDate = new Date();
+
 function calPrev() { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); }
 function calNext() { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); }
 
@@ -334,7 +337,6 @@ async function renderCalendar() {
   if (legendVac) legendVac.style.display = vacDays.size ? '' : 'none';
 }
 
-/* ---------- ГАЛЕРЕЯ (5 фото, автопрокрутка) ---------- */
 let stripIndex = 0;
 let stripPhotos = [];
 let stripTimer = null;
@@ -386,22 +388,26 @@ function updateStripTransform() {
   if (stripIndex > m.maxIndex) stripIndex = 0;
   m.track.style.transform = `translateX(${-stripIndex * m.itemW}px)`;
 }
+
 function stripNext() {
   const m = getStripMetrics(); if (!m) return;
   stripIndex = stripIndex >= m.maxIndex ? 0 : stripIndex + 1;
   updateStripTransform();
 }
+
 function stripPrev() {
   const m = getStripMetrics(); if (!m) return;
   stripIndex = stripIndex <= 0 ? m.maxIndex : stripIndex - 1;
   updateStripTransform();
 }
+
 function startStripAuto() {
   if (stripTimer) clearInterval(stripTimer);
   stripTimer = null;
   if (stripPhotos.length <= 1) return;
   stripTimer = setInterval(() => stripNext(), 3000);
 }
+
 document.addEventListener('mouseover', (e) => {
   if (e.target.closest('.top-strip') && stripTimer) { clearInterval(stripTimer); stripTimer = null; }
 });
@@ -442,7 +448,6 @@ function fileToDataUrl(file) {
   });
 }
 
-/* ---------- НОВОСТИ ---------- */
 async function renderNews() {
   const list = $('#news-list');
   if (!list) return;
@@ -499,7 +504,6 @@ async function deleteNews(id) {
   catch (e) { alert(e.message); }
 }
 
-/* ---------- СОТРУДНИКИ ---------- */
 async function renderDirectory() {
   const list = $('#dir-list');
   if (!list) return;
@@ -594,7 +598,6 @@ async function deleteEmployee(id) {
   catch (e) { alert(e.message); }
 }
 
-/* ---------- ОТПУСКА ---------- */
 async function renderVacations() {
   const tbody = $('#vacations-body');
   if (!tbody) return;
@@ -678,7 +681,6 @@ async function deleteVacation(id) {
   catch (e) { alert(e.message); }
 }
 
-/* ---------- ДНИ РОЖДЕНИЯ ---------- */
 async function renderBirthdays() {
   const tbody = $('#birthdays-body');
   if (!tbody) return;
@@ -700,12 +702,12 @@ async function renderBirthdays() {
     </tr>`).join('') || '<tr><td colspan="5" class="muted">Нет данных</td></tr>';
 }
 
-/* ---------- УТИЛИТЫ ---------- */
 function escapeHtml(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+
 function daysUntilBirthday(birthStr) {
   const b = new Date(birthStr);
   const now = new Date();
@@ -713,13 +715,13 @@ function daysUntilBirthday(birthStr) {
   if (next < now) next.setFullYear(now.getFullYear() + 1);
   return Math.ceil((next - now) / 86400000);
 }
+
 function countDays(start, end) {
   if (!start || !end) return 0;
   const s = new Date(start), e = new Date(end);
   return Math.round((e - s) / 86400000) + 1;
 }
 
-/* ---------- ЗАКРЫТИЕ МОДАЛОК ПО ФОНУ ---------- */
 document.addEventListener('click', (e) => {
   const dlg = e.target.closest('dialog');
   if (!dlg) return;
