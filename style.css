@@ -1,4 +1,3 @@
-/* ================== БАЗА ================== */
 * { box-sizing: border-box; }
 
 body {
@@ -47,7 +46,6 @@ body {
   --vac: #2563eb;
 }
 
-/* тёмная база */
 html[data-theme="dark"] {
   --bg: #14181f;
   --text: #e8ecf1;
@@ -85,7 +83,6 @@ html[data-theme="dark"] {
   --primary-hover: #304a7e;
 }
 
-/* цветовые темы (светлые) */
 html[data-color="pink"] {
   --header-bg: hsl(317, 100%, 38%);
   --nav-bg: hsl(317, 100%, 45%);
@@ -135,22 +132,44 @@ html[data-color="silver"] {
 }
 
 html[data-color="myata"] {
-  --header-bg: hsl(169, 100%, 50%);
-  --nav-bg: hsl(169, 100%, 50%);
-  --nav-hover-bg: hsl(170, 96%, 39%);
-  --nav-active-bg: hsl(0, 0%, 100%);
-  --nav-active-text: hsl(169, 100%, 50%);
-  --strip-bg: hsl(0, 0%, 100%);
-  --weekend-bg: hsl(172, 100%, 88%);
-  --weekend-text: hsl(170, 96%, 39%);
-  --dot-weekend: hsl(172, 100%, 88%);
-  --tag-bg: hsl(169, 100%, 86%);
-  --tag-text: hsl(170, 96%, 39%);
-  --primary: hsl(169, 100%, 50%);
-  --primary-hover: hsl(169, 100%, 35%);
+  --bg: #f4fbf9;
+  --text: #10312b;
+  --card: #ffffff;
+  --card-bg: #ffffff;
+  --card-shadow: 0 1px 6px rgba(13,74,64,.12);
+  --border: #b6e0d6;
+  --header-bg: #0f766e;
+  --header-text: #ffffff;
+  --nav-bg: #14b8a6;
+  --nav-text: #06332c;
+  --nav-hover-bg: #0d9488;
+  --nav-active-bg: #ffffff;
+  --nav-active-text: #0f766e;
+  --input-bg: #ffffff;
+  --input-border: #8fd3c6;
+  --muted: #3d6b62;
+  --strip-bg: #dff5f0;
+  --day-bg: #ffffff;
+  --weekend-bg: #c9eee6;
+  --weekend-text: #0f5c53;
+  --holiday-bg: #ffd6d6;
+  --holiday-text: #a33;
+  --vac-bg: #c8f0dd;
+  --dot-weekend: #c9eee6;
+  --dot-holiday: #ffd6d6;
+  --dot-vac: #c8f0dd;
+  --tag-bg: #c9eee6;
+  --tag-text: #0f5c53;
+  --tag-vac-bg: #c8f0dd;
+  --tag-vac-text: #1f6b4b;
+  --btn-bg: #ffffff;
+  --btn-text: #10312b;
+  --primary: #0d9488;
+  --primary-hover: #0f766e;
+  --danger: #dc2626;
+  --vac: #0d9488;
 }
 
-/* цветовые темы (тёмные) */
 html[data-theme="dark"][data-color="pink"] {
   --bg: hsl(317, 20%, 10%);
   --card: hsl(317, 20%, 16%);
@@ -241,25 +260,21 @@ html[data-theme="dark"][data-color="silver"] {
 
 html[data-theme="dark"][data-color="myata"] {
   --bg: #0e1a18;
-  --text: #e6f4f1;              /* светлый основной текст */
+  --text: #e6f4f1;
   --card: #142522;
   --card-bg: #142522;
   --card-shadow: 0 1px 6px rgba(0,0,0,.55);
-  --border: #2a4a45;            /* видимые границы */
-
+  --border: #2a4a45;
   --header-bg: #0f3a34;
   --header-text: #eafffb;
-
   --nav-bg: #17473f;
-  --nav-text: #c9ece5;          /* светлый текст меню */
+  --nav-text: #c9ece5;
   --nav-hover-bg: #21615a;
   --nav-active-bg: #0e1a18;
   --nav-active-text: #7ef0dc;
-
   --input-bg: #1a2f2b;
   --input-border: #356058;
-  --muted: #a9c9c2;             /* светлее, чем было */
-
+  --muted: #a9c9c2;
   --strip-bg: #11201d;
   --day-bg: #1a2f2b;
   --weekend-bg: #23423d;
@@ -274,7 +289,6 @@ html[data-theme="dark"][data-color="myata"] {
   --tag-text: #9ff0da;
   --tag-vac-bg: #1f4a3d;
   --tag-vac-text: #9ff0da;
-
   --btn-bg: #1a2f2b;
   --btn-text: #e6f4f1;
   --primary: #2bb3a0;
@@ -282,7 +296,7 @@ html[data-theme="dark"][data-color="myata"] {
   --danger: #ff7b7b;
   --vac: #2bb3a0;
 }
-/* ================== ШАПКА (как на скриншоте) ================== */
+
 header#site-header {
   display: flex;
   align-items: center;
@@ -350,8 +364,8 @@ header#site-header nav a.active {
 .user-info button {
   padding: 8px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255,255,255,.25);
-  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.18);
   color: var(--header-text);
   cursor: pointer;
   font-size: 14px;
@@ -360,14 +374,13 @@ header#site-header nav a.active {
 
 .user-info select:hover,
 .user-info button:hover {
-  background: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.32);
 }
 
 .user-info select option {
   color: #111;
 }
 
-/* ================== MAIN ================== */
 main { padding: 20px; max-width: 1200px; margin: 0 auto; }
 main.layout { display: flex; gap: 20px; align-items: flex-start; }
 .content { flex: 1; min-width: 0; }
@@ -378,7 +391,6 @@ main.layout { display: flex; gap: 20px; align-items: flex-start; }
   .sidebar { width: 100%; }
 }
 
-/* ================== КАРТОЧКИ ================== */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -419,7 +431,6 @@ button.primary:hover { background: var(--primary-hover); }
 
 .muted { color: var(--muted); font-size: 14px; }
 
-/* ================== СЕТКА СОТРУДНИКОВ ================== */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -436,7 +447,6 @@ button.primary:hover { background: var(--primary-hover); }
   display: block;
 }
 
-/* ================== ТАБЛИЦЫ ================== */
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
 
@@ -454,7 +464,6 @@ th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left;
   cursor: pointer;
 }
 
-/* ================== МОДАЛКИ ================== */
 dialog.modal {
   border: none;
   border-radius: 14px;
@@ -467,10 +476,8 @@ dialog.modal {
 
 dialog.modal::backdrop { background: rgba(0,0,0,.45); }
 
-/* ================== ЛОГИН ================== */
 .login-box { max-width: 380px; margin: 80px auto; }
 
-/* ================== КАЛЕНДАРЬ ================== */
 .cal-head {
   display: flex;
   justify-content: space-between;
@@ -593,7 +600,6 @@ dialog.modal::backdrop { background: rgba(0,0,0,.45); }
 .dot.news { background: #7c3aed; }
 .dot.vac { background: var(--vac-bg); }
 
-/* ================== КАРУСЕЛЬ ФОТО (5 на экран) ================== */
 .top-strip {
   position: relative;
   overflow: hidden;
@@ -686,7 +692,6 @@ dialog.modal::backdrop { background: rgba(0,0,0,.45); }
   width: 100%;
 }
 
-/* ================== СТАТУСЫ ЗАЯВОК ================== */
 .status-select {
   padding: 4px 6px;
   border-radius: 6px;
@@ -697,70 +702,7 @@ dialog.modal::backdrop { background: rgba(0,0,0,.45); }
 .status-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
 .status-good { background: rgba(16,185,129,.25); color: #065f46; }
 .status-bad { background: rgba(239,68,68,.25); color: #991b1b; }
-/* ===== Светлая МЯТА: контрастнее ===== */
-html[data-color="myata"] {
-  --bg: #f4fbf9;
-  --text: #10312b;
-  --card: #ffffff;
-  --card-bg: #ffffff;
-  --card-shadow: 0 1px 6px rgba(13,74,64,.12);
-  --border: #b6e0d6;
 
-  --header-bg: #0f766e;          /* тёмно-бирюзовая шапка */
-  --header-text: #ffffff;
-
-  --nav-bg: #14b8a6;             /* панель меню чуть темнее фона */
-  --nav-text: #06332c;           /* тёмный текст — виден */
-  --nav-hover-bg: #0d9488;
-  --nav-active-bg: #ffffff;
-  --nav-active-text: #0f766e;
-
-  --input-bg: #ffffff;
-  --input-border: #8fd3c6;
-  --muted: #3d6b62;
-
-  --strip-bg: #dff5f0;
-  --day-bg: #ffffff;
-  --weekend-bg: #c9eee6;
-  --weekend-text: #0f5c53;
-  --holiday-bg: #ffd6d6;
-  --holiday-text: #a33;
-  --vac-bg: #c8f0dd;
-  --dot-weekend: #c9eee6;
-  --dot-holiday: #ffd6d6;
-  --dot-vac: #c8f0dd;
-  --tag-bg: #c9eee6;
-  --tag-text: #0f5c53;
-  --tag-vac-bg: #c8f0dd;
-  --tag-vac-text: #1f6b4b;
-
-  --btn-bg: #ffffff;
-  --btn-text: #10312b;
-  --primary: #0d9488;
-  --primary-hover: #0f766e;
-  --danger: #dc2626;
-  --vac: #0d9488;
-}
-/* Селекты и кнопка в шапке: видны на любом фоне */
-.user-info select,
-.user-info button {
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,.65);
-  background: rgba(255,255,255,.18);
-  color: var(--header-text);
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1.1;
-}
-
-.user-info select:hover,
-.user-info button:hover {
-  background: rgba(255,255,255,.32);
-}
-
-/* На светлой мяте шапка тёмная, поэтому текст/рамки белые — ок.
-   А пункты меню — тёмные на бирюзовой панели: */
 html[data-color="myata"] header#site-header nav a {
   color: var(--nav-text);
 }
