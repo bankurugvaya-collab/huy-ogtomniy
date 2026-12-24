@@ -67,7 +67,6 @@
   renderDirectory();
   applyRoleVisibility();
 
-  // заполнить datalist отделов
   (async function fillDeps() {
     try {
       const emps = await apiGet('/api/employees');
