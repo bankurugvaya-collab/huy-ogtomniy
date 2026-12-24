@@ -44,6 +44,7 @@ db.serialize(() => {
       db.run(`ALTER TABLE employees ADD COLUMN hire_date DATE`);
     }
   });
+
   db.all(`PRAGMA table_info(users)`, (err, cols) => {
     if (err) return;
     if (!cols.some(c => c.name === 'employee_id')) {
@@ -63,9 +64,11 @@ db.serialize(() => {
 function isAdminReq(req) {
   return req.header('X-Role') === 'admin';
 }
+
 function currentLogin(req) {
   return req.header('X-Login') || '';
 }
+
 function resolveUserName(login, cb) {
   if (!login) return cb('');
   db.get('SELECT name FROM users WHERE login = ?', [login], (err, row) => {
@@ -73,6 +76,7 @@ function resolveUserName(login, cb) {
     cb(row.name);
   });
 }
+
 function translit(str) {
   const map = {
     'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z',
@@ -83,14 +87,11 @@ function translit(str) {
   return String(str).toLowerCase().split('').map(ch => map[ch] ?? ch).join('');
 }
 
-// гарантированно возвращает/создаёт логин-пароль для сотрудника
 function ensureUserForEmployee(emp, password, cb) {
-  // 1. по employee_id
   db.get(`SELECT login, password FROM users WHERE employee_id = ?`, [emp.id], (err, row) => {
     if (err) return cb(err);
     if (row) return cb(null, row);
 
-    // 2. по имени
     db.get(`SELECT login, password FROM users WHERE name = ? AND role = 'user'`, [emp.name], (err2, row2) => {
       if (err2) return cb(err2);
       if (row2) {
@@ -98,12 +99,10 @@ function ensureUserForEmployee(emp, password, cb) {
         return cb(null, row2);
       }
 
-      // 3. создаём новую запись
       const baseLogin = translit(emp.name).replace(/[^a-z0-9]/g, '') || 'emp';
       let login = `${baseLogin}${emp.id}`;
       const pass = (password && String(password).trim()) || '1234';
 
-      // если логин занят — добавим суффикс
       db.get(`SELECT id FROM users WHERE login = ?`, [login], (errL, exists) => {
         if (errL) return cb(errL);
         if (exists) login = `${baseLogin}${emp.id}_${Date.now().toString().slice(-4)}`;
@@ -118,7 +117,6 @@ function ensureUserForEmployee(emp, password, cb) {
   });
 }
 
-/* ---------- AUTH ---------- */
 app.post('/api/login', (req, res) => {
   const { login, password } = req.body;
   db.get(`SELECT * FROM users WHERE login = ? AND password = ?`,
@@ -129,7 +127,6 @@ app.post('/api/login', (req, res) => {
     });
 });
 
-/* ---------- NEWS ---------- */
 app.get('/api/news', (req, res) => {
   db.all('SELECT * FROM news ORDER BY id DESC', (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -159,7 +156,6 @@ app.delete('/api/news/:id', (req, res) => {
   });
 });
 
-/* ---------- EMPLOYEES ---------- */
 app.get('/api/employees', (req, res) => {
   db.all('SELECT * FROM employees ORDER BY id DESC', (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -210,7 +206,6 @@ app.delete('/api/employees/:id', (req, res) => {
   });
 });
 
-/* ---------- VACATIONS ---------- */
 app.get('/api/vacations', (req, res) => {
   db.all('SELECT * FROM vacations ORDER BY id DESC', (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -248,7 +243,6 @@ app.delete('/api/vacations/:id', (req, res) => {
   });
 });
 
-/* ---------- GALLERY ---------- */
 app.get('/api/gallery', (req, res) => {
   db.all('SELECT * FROM gallery ORDER BY id DESC', (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
