@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Новости</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem("theme") || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      const color = localStorage.getItem("color");
+      if (color) document.documentElement.setAttribute("data-color", color);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <h2>Новости</h2>
+
+  <div class="card row">
+    <input id="news-search" placeholder="Поиск по новостям" style="flex:1" oninput="renderNews()">
+    <button class="primary" id="btn-add-news" data-admin-only
+            onclick="document.getElementById('newsModal').showModal()">+ Добавить</button>
+  </div>
+
+  <div id="news-list"></div>
+
+  <dialog id="newsModal" class="modal">
+    <h3>Добавить новость</h3>
+    <p><input id="news-title" placeholder="Заголовок" style="width:100%"></p>
+    <p><textarea id="news-body" placeholder="Текст" rows="4" style="width:100%"></textarea></p>
+    <p class="muted">Автор: <b id="news-author-display"></b></p>
+    <div class="row">
+      <button class="primary" onclick="addNews()">Опубликовать</button>
+      <button type="button" onclick="document.getElementById('newsModal').close()">Отмена</button>
+    </div>
+  </dialog>
+</main>
+
+<script src="app.js"></script>
+<script>
+guard();
+renderHeader();
+renderNews();
+applyRoleVisibility();
+document.querySelector('#newsModal')?.addEventListener('toggle', () => {
+  const el = document.getElementById('news-author-display');
+  if (el) el.textContent = getUserName();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Дни рождения</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem("theme") || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      const color = localStorage.getItem("color");
+      if (color) document.documentElement.setAttribute("data-color", color);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <h2>Дни рождения</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Сотрудник</th><th>Отдел</th><th>Дата</th><th>Через</th><th></th></tr></thead>
+      <tbody id="birthdays-body"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>guard(); renderHeader(); renderBirthdays();</script>
+</body>
+</html>

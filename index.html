@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Внутренний портал</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem("theme") || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      const color = localStorage.getItem("color");
+      if (color) document.documentElement.setAttribute("data-color", color);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<div class="top-strip">
+  <div class="strip-viewport">
+    <div class="strip-track" id="strip-track"></div>
+  </div>
+  <button class="strip-btn left" onclick="stripPrev()">‹</button>
+  <button class="strip-btn right" onclick="stripNext()">›</button>
+  <button class="strip-add" title="Добавить фото" data-admin-only
+          onclick="document.getElementById('photoModal').showModal()">+</button>
+</div>
+
+<main class="layout">
+  <div class="content">
+    <h2>Сегодня в компании</h2>
+    <div class="card">
+      <h3>Свежие новости</h3>
+      <div id="home-news"></div>
+    </div>
+    <div class="card">
+      <h3>Ближайшие дни рождения</h3>
+      <div id="home-birthdays"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="card calendar-card">
+      <div class="cal-head">
+        <button onclick="calPrev()">‹</button>
+        <b id="cal-title"></b>
+        <button onclick="calNext()">›</button>
+      </div>
+      <div class="cal-grid" id="cal-days"></div>
+      <div class="cal-legend">
+        <span><i class="dot weekend"></i>выходные</span>
+        <span><i class="dot holiday"></i>праздники</span>
+        <span><i class="dot bd"></i>ДР</span>
+        <span><i class="dot news"></i>новости</span>
+        <span id="legend-vac" style="display:none"><i class="dot vac"></i>отпуск</span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<dialog id="photoModal" class="modal">
+  <h3>Добавить фотографии</h3>
+  <p><input id="photo-input" type="file" accept="image/*" multiple style="width:100%"></p>
+  <div class="row">
+    <button class="primary" onclick="addPhoto()">Загрузить</button>
+    <button type="button" onclick="document.getElementById('photoModal').close()">Отмена</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+<script>
+guard();
+renderHeader();
+renderHome();
+renderCalendar();
+renderGallery();
+applyRoleVisibility();
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Сотрудники</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem("theme") || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      const color = localStorage.getItem("color");
+      if (color) document.documentElement.setAttribute("data-color", color);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <h2>Коллектив</h2>
+
+  <div class="card row">
+    <input id="dir-search" placeholder="Имя, должность, телефон" style="flex:1" oninput="renderDirectory()">
+    <select id="dir-dep" onchange="renderDirectory()"><option value="">Все отделы</option></select>
+    <button class="primary" id="btn-add-emp" data-admin-only
+            onclick="document.getElementById('empModal').showModal()">+ Добавить</button>
+  </div>
+
+  <div id="dir-list" class="grid"></div>
+
+  <dialog id="empModal" class="modal">
+    <h3>Новый сотрудник</h3>
+    <p><input id="emp-name" placeholder="ФИО" style="width:100%"></p>
+    <p class="row">
+      <input id="emp-position" placeholder="Должность" style="flex:1">
+      <input id="emp-dep" list="dep-list" placeholder="Отдел" style="flex:1">
+      <datalist id="dep-list"></datalist>
+    </p>
+    <p class="row">
+      <input id="emp-phone" placeholder="Телефон" style="flex:1">
+      <input id="emp-email" placeholder="Email" style="flex:1">
+    </p>
+    <p>
+      <label class="muted">Дата рождения</label>
+      <input id="emp-birth" type="date" style="width:100%">
+    </p>
+    <p>
+      <label class="muted">Дата приёма на работу</label>
+      <input id="emp-hire" type="date" style="width:100%">
+    </p>
+    <p>
+      <label class="muted">Пароль для входа (если пусто — 1234)</label>
+      <input id="emp-password" placeholder="Пароль" style="width:100%">
+    </p>
+    <p><input id="emp-photo" type="file" accept="image/*"></p>
+    <div class="row">
+      <button class="primary" onclick="addEmployee()">Добавить</button>
+      <button type="button" onclick="document.getElementById('empModal').close()">Отмена</button>
+    </div>
+  </dialog>
+</main>
+
+<script src="app.js"></script>
+<script>
+  guard();
+  renderHeader();
+  renderDirectory();
+  applyRoleVisibility();
+
+  // заполнить datalist отделов
+  (async function fillDeps() {
+    try {
+      const emps = await apiGet('/api/employees');
+      const deps = [...new Set(emps.map(e => e.dep).filter(Boolean))];
+      const dl = document.getElementById('dep-list');
+      if (dl) dl.innerHTML = deps.map(d => `<option value="${escapeHtml(d)}"></option>`).join('');
+    } catch {}
+  })();
+</script>
+</body>
+</html>

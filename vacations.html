@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отпуска</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      const theme = localStorage.getItem("theme") || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      const color = localStorage.getItem("color");
+      if (color) document.documentElement.setAttribute("data-color", color);
+    })();
+  </script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+  <h2>Отпуска и больничные</h2>
+
+  <div class="card row">
+    <button class="primary" onclick="document.getElementById('vacModal').showModal()">+ Заявка</button>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Сотрудник</th><th>Тип</th><th>Период</th><th>Дней</th><th>Статус</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="vacations-body"></tbody>
+    </table>
+  </div>
+
+  <dialog id="vacModal" class="modal">
+    <h3>Новая заявка на отпуск / больничный</h3>
+
+    <p>
+      <label class="muted" for="vac-type"><b>Тип отсутствия</b></label>
+      <select id="vac-type" style="width:100%">
+        <option value="Отпуск">Отпуск</option>
+        <option value="Больничный">Больничный</option>
+        <option value="Прогул">Прогул</option>
+      </select>
+    </p>
+
+    <p>
+      <label class="muted" for="vac-emp"><b>Сотрудник</b></label>
+      <select id="vac-emp" style="width:100%"></select>
+    </p>
+
+    <p>
+      <label class="muted" for="vac-start"><b>Дата начала отсутствия</b> — первый день отпуска / больничного</label>
+      <input id="vac-start" type="date" style="width:100%">
+    </p>
+
+    <p>
+      <label class="muted" for="vac-end"><b>Дата окончания отсутствия</b> — последний день отпуска / больничного</label>
+      <input id="vac-end" type="date" style="width:100%">
+    </p>
+
+    <div class="row">
+      <button class="primary" onclick="addVacation()">Отправить</button>
+      <button type="button" onclick="document.getElementById('vacModal').close()">Отмена</button>
+    </div>
+  </dialog>
+</main>
+
+<script src="app.js"></script>
+<script>guard(); renderHeader(); renderVacations(); applyRoleVisibility();</script>
+</body>
+</html>
